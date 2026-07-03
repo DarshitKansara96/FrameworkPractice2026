@@ -4,33 +4,51 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
 
 import driverFactory.DriverFactory;
+import utility.PropertyUtility;
 
 public class Base {
 
-	@BeforeSuite
+	protected WebDriver driver;
+
+	@BeforeMethod
 	public void setup() throws Exception {
-		DriverFactory.setWebDriver(new ChromeDriver());
-		FileInputStream fis = new FileInputStream(".//config.properties");
-		Properties p = new Properties();
-		p.load(fis);
-		String URL = p.getProperty("url");
-		DriverFactory.getDriver().get(URL);
+
+		PropertyUtility u = new PropertyUtility();
+		String browser = u.getProperty("browser");
+
+		switch (browser.toLowerCase()) {
+		case "chrome":
+			driver = new ChromeDriver();
+			break;
+
+		case "firefox":
+			driver = new FirefoxDriver();
+			break;
+
+		default:
+			throw new IllegalArgumentException();
+		}
+
+		driver.manage().window().maximize();
+		String url = u.getProperty("url");
+		driver.get(url);
 	}
 
-	@AfterSuite
+	@AfterMethod
 	public void tearDown() {
-		// DriverFactory.getDriver().close();
-		if (DriverFactory.getDriver() != null) {
-			DriverFactory.getDriver().quit();
-			DriverFactory.removeDriver();
+		if (driver != null) {
+			driver.quit();
 		}
 	}
-
 }
