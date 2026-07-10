@@ -20,6 +20,8 @@ public class PropertyUtility {
 	}
 	
 	public String getProperty(String key) throws Exception {
+		System.out.println("Key = [" + key + "]");
+		System.out.println(properties);
 		return properties.getProperty(key);
 	}
 

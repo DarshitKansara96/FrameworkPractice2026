@@ -4,12 +4,16 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import base.Base;
+import pages.AdminPage;
+import pages.DashboardPage;
 import pages.LoginPage;
 import utility.PropertyUtility;
 
 public class LoginTest extends Base {
-	LoginPage loginPage;
 	
+	LoginPage loginPage;
+	DashboardPage dashboardPage;
+	AdminPage adminPages;
 	
 	@Test
 	public void login() throws Exception {
@@ -17,7 +21,11 @@ public class LoginTest extends Base {
 		PropertyUtility properties = new PropertyUtility();
 		String username = properties.getProperty("username");
 		String password = properties.getProperty("password");
-		loginPage.login(username , password);
+		dashboardPage = loginPage.login(username , password);
+		Assert.assertTrue(dashboardPage.isDashboardDisplayed());
+		adminPages = dashboardPage.openAdminPage();
+		Assert.assertTrue(adminPages.isAdminPageOpened());
+		Assert.assertTrue(adminPages.isAdminPageDisplayed());
 	}
 
 }
