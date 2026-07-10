@@ -1,6 +1,7 @@
 package pages;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -37,15 +38,17 @@ public class AdminPage extends BasePage {
 		click(search);
 	}
 	
-	public void getUserNameFromRows(String username) {
+	public void editUser(String username) {
 		List<WebElement> rows = driver.findElements(userrows);
 		for(WebElement row : rows) {
 			List<WebElement> cells = row.findElements(currentCell);
-			if(cells.get(1).getText().equals(username)) {
+			if(cells.get(1).getText().trim().equalsIgnoreCase(username)) {
 				row.findElement(openEdit).click();
+				return;
 			}
 			
 		}
+		throw new NoSuchElementException("Users:" + username + "Not found");
 	}
 
 }
