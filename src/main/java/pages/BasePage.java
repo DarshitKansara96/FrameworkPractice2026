@@ -5,6 +5,7 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -14,6 +15,7 @@ public class BasePage {
 
 	protected WebDriver driver;
 	private WebDriverWait wait;
+	private Actions action;
 	// WebElement element;
 
 	public BasePage(WebDriver driver) throws Exception {
@@ -22,6 +24,7 @@ public class BasePage {
 		String time = pro.getProperty("explicitWait");
 		int waitTime = Integer.parseInt(time);
 		wait = new WebDriverWait(driver, Duration.ofSeconds(waitTime));
+		action = new Actions(driver);
 	}
 
 	public WebElement getElement(By locator) {
@@ -61,6 +64,22 @@ public class BasePage {
 
 	protected String getCurrentURL() {
 		return driver.getCurrentUrl();
+	}
+	
+	public void mouseHover(By locator) {
+		action.moveToElement(getElement(locator)).build().perform();
+	}
+	
+	public void doubleClick(By locator) {
+		action.doubleClick(getElement(locator)).build().perform();
+	}
+	
+	public void rightClick(By locator) {
+		action.contextClick(getElement(locator)).build().perform();
+	}
+	
+	public void dragAndDrop(By source , By target) {
+		action.dragAndDrop(getElement(source), getElement(target)).build().perform();
 	}
 
 }

@@ -26,6 +26,11 @@ public class LoginTest extends Base {
 		adminPages = dashboardPage.openAdminPage();
 		Assert.assertTrue(adminPages.isAdminPageOpened());
 		Assert.assertTrue(adminPages.isAdminPageDisplayed());
+		String adminUsername = properties.getProperty("adminUsername");
+		adminPages.searchByUsername(adminUsername);
+		adminPages.clickSearch();
+		Thread.sleep(5000);
+		adminPages.editUser(adminUsername);
 	}
 
 }

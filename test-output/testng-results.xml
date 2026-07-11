@@ -2,20 +2,20 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-07-08T20:58:39 IST" name="Default suite" finished-at="2026-07-08T20:59:26 IST" duration-ms="47016">
+  <suite started-at="2026-07-11T16:34:24 IST" name="Default suite" finished-at="2026-07-11T16:34:38 IST" duration-ms="14480">
     <groups>
     </groups>
-    <test started-at="2026-07-08T20:58:39 IST" name="Default test" finished-at="2026-07-08T20:59:26 IST" duration-ms="47016">
+    <test started-at="2026-07-11T16:34:24 IST" name="Default test" finished-at="2026-07-11T16:34:38 IST" duration-ms="14480">
       <class name="tests.LoginTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:tests.LoginTest@31190526]" started-at="2026-07-08T20:58:39 IST" name="setup" finished-at="2026-07-08T20:59:11 IST" duration-ms="31755" status="PASS">
+        <test-method is-config="true" signature="setup()[pri:0, instance:tests.LoginTest@67d48005]" started-at="2026-07-11T16:34:24 IST" name="setup" finished-at="2026-07-11T16:34:29 IST" duration-ms="5049" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="login()[pri:0, instance:tests.LoginTest@31190526]" started-at="2026-07-08T20:59:11 IST" name="login" finished-at="2026-07-08T20:59:26 IST" duration-ms="15171" status="PASS">
+        <test-method signature="login()[pri:0, instance:tests.LoginTest@67d48005]" started-at="2026-07-11T16:34:29 IST" name="login" finished-at="2026-07-11T16:34:38 IST" duration-ms="9398" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- login -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@31190526]" started-at="2026-07-08T20:59:26 IST" name="tearDown" finished-at="2026-07-08T20:59:26 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.LoginTest@67d48005]" started-at="2026-07-11T16:34:38 IST" name="tearDown" finished-at="2026-07-11T16:34:38 IST" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
