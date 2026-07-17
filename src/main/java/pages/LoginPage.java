@@ -31,9 +31,13 @@ public class LoginPage extends BasePage {
 	}
 
 	public DashboardPage login(String username, String password) throws Exception {
+		logger.info("Enter username");
 		sendKeys(userNameInput, username);
+		logger.info("Enter password");
 		sendKeys(passwordInput, password);
+		logger.info("click loginbutton");
 		click(loginButton);
+		logger.info("Login completed successfully");
 		dp = new DashboardPage(driver);
 		return dp;
 	}
