@@ -40,6 +40,8 @@ public class Base {
 		default:
 			throw new IllegalArgumentException();
 		}
+		
+		DriverFactory.setWebDriver(driver);
 
 		driver.manage().window().maximize();
 		String url = u.getProperty("url");

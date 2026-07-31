@@ -1,13 +1,19 @@
 package tests;
 
 import org.testng.Assert;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import base.Base;
+import listeners.RetryAnalyzer;
+import listeners.RetryTransformer;
+import listeners.TestListeners;
 import pages.AdminPage;
 import pages.DashboardPage;
 import pages.LoginPage;
 import utility.PropertyUtility;
+
+@Listeners({RetryTransformer.class , TestListeners.class})
 
 public class LoginTest extends Base {
 	
@@ -15,7 +21,7 @@ public class LoginTest extends Base {
 	DashboardPage dashboardPage;
 	AdminPage adminPages;
 	
-	@Test
+	@Test()
 	public void login() throws Exception {
 		loginPage = new LoginPage(driver);
 		PropertyUtility properties = new PropertyUtility();
@@ -23,7 +29,7 @@ public class LoginTest extends Base {
 		String password = properties.getProperty("password");
 		
 		dashboardPage = loginPage.login(username , password);
-		Assert.assertTrue(dashboardPage.isDashboardDisplayed());
+		Assert.assertFalse(dashboardPage.isDashboardDisplayed());
 		adminPages = dashboardPage.openAdminPage();
 		Assert.assertTrue(adminPages.isAdminPageOpened());
 		Assert.assertTrue(adminPages.isAdminPageDisplayed());

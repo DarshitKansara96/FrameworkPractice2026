@@ -15,7 +15,7 @@ public class ExtentReportUtility {
 	private static ExtentReports extent;
 	private static ExtentSparkReporter spark;
 
-	public static ExtentReports getReport() {
+	public static ExtentReports getReport() throws Exception {
 		File file = new File(".\\Reports\\ExtentReport.html");
 		if (extent == null) {
 			spark = new ExtentSparkReporter(file);
@@ -25,6 +25,13 @@ public class ExtentReportUtility {
 			spark.config().setTimeStampFormat("yyyy-MM-dd HH:mm:ss");
 			extent = new ExtentReports();
 			extent.attachReporter(spark);
+			PropertyUtility pro = new PropertyUtility();
+			String browser = pro.getProperty("browser");
+			String osVersion = System.getProperty("os.version");
+			String javaVersion = System.getProperty("java.version");
+			extent.setSystemInfo("OS Version", osVersion);
+			extent.setSystemInfo("Browser", browser);
+			extent.setSystemInfo("Java Version", javaVersion);
 
 		}
 		return extent;
