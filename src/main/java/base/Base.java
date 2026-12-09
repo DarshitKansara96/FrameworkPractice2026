@@ -16,6 +16,7 @@ import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
 
 import driverFactory.DriverFactory;
+import io.github.bonigarcia.wdm.WebDriverManager;
 import utility.PropertyUtility;
 
 public class Base {
@@ -30,6 +31,7 @@ public class Base {
 
 		switch (browser.toLowerCase()) {
 		case "chrome":
+			WebDriverManager.chromedriver().setup();
 			driver = new ChromeDriver();
 			break;
 
@@ -50,10 +52,10 @@ public class Base {
 
 	@AfterMethod
 	public void tearDown() {
-
-		/*
-		 * if (driver != null) { driver.quit(); }
-		 */
+		if (driver != null) {
+	        driver.quit();
+	        driver = null;
+	    }
 
 	}
 }
