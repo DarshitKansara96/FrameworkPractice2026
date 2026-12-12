@@ -15,6 +15,7 @@ public class DashboardPage extends BasePage {
 	private By adminPage = By.xpath("//span[text() = 'Admin']");
 
 	public boolean isDashboardDisplayed() {
+		
 		return isDisplayed(checkHeader) && isDisplayed(checkProfileIcon) && (getCurrentURL().contains("dashboard"));
 	}
 	

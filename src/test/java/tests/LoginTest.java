@@ -29,7 +29,8 @@ public class LoginTest extends Base {
 		String password = properties.getProperty("password");
 		
 		dashboardPage = loginPage.login(username , password);
-		Assert.assertFalse(dashboardPage.isDashboardDisplayed());
+		
+		Assert.assertTrue(dashboardPage.isDashboardDisplayed());
 		adminPages = dashboardPage.openAdminPage();
 		Assert.assertTrue(adminPages.isAdminPageOpened());
 		Assert.assertTrue(adminPages.isAdminPageDisplayed());
