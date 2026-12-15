@@ -39,6 +39,7 @@ public class Base {
 			break;
 
 		case "firefox":
+			WebDriverManager.firefoxdriver().setup();
 			driver = new FirefoxDriver();
 			break;
 
