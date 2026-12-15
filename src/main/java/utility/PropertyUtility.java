@@ -20,8 +20,13 @@ public class PropertyUtility {
 	}
 	
 	public String getProperty(String key) throws Exception {
-		System.out.println("Key = [" + key + "]");
-		System.out.println(properties);
+		String systemValue = System.getProperty(key);
+		
+		if(systemValue!=null && !systemValue.isBlank()) {
+			System.out.println("Reading system property:" + key);
+			return systemValue;
+		}
+		System.out.println("Reading config.properties:" + key);
 		return properties.getProperty(key);
 	}
 

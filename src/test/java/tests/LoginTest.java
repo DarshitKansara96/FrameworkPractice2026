@@ -13,7 +13,7 @@ import pages.DashboardPage;
 import pages.LoginPage;
 import utility.PropertyUtility;
 
-@Listeners({RetryTransformer.class , TestListeners.class})
+//@Listeners({RetryTransformer.class , TestListeners.class})
 
 public class LoginTest extends Base {
 	
@@ -21,8 +21,9 @@ public class LoginTest extends Base {
 	DashboardPage dashboardPage;
 	AdminPage adminPages;
 	
-	@Test()
+	@Test(groups = {"Smoke"})
 	public void login() throws Exception {
+		System.out.println("TEST DRIVER: " + driver);
 		loginPage = new LoginPage(driver);
 		PropertyUtility properties = new PropertyUtility();
 		String username = properties.getProperty("username");
@@ -39,6 +40,12 @@ public class LoginTest extends Base {
 		adminPages.clickSearch();
 		Thread.sleep(5000);
 		adminPages.editUser(adminUsername);
+	}
+	
+	@Test(groups = {"Regression"})
+	public void testRegression() {
+		System.out.println("Regression Test executed successfully");
+		Assert.assertTrue(true);
 	}
 
 }

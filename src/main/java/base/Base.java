@@ -23,8 +23,11 @@ public class Base {
 
 	protected WebDriver driver;
 
-	@BeforeMethod
+	@BeforeMethod(alwaysRun = true)
 	public void setup() throws Exception {
+		
+		System.out.println("========== BASE SETUP STARTED ==========");
+
 
 		PropertyUtility u = new PropertyUtility();
 		String browser = u.getProperty("browser");
@@ -44,13 +47,27 @@ public class Base {
 		}
 		
 		DriverFactory.setWebDriver(driver);
+		//below statements are temporary debug statements
+		System.out.println("BASE DRIVER: " + driver);
+		System.out.println("FACTORY DRIVER: " + DriverFactory.getDriver());
 
 		driver.manage().window().maximize();
-		String url = u.getProperty("url");
+		String environment = System.getProperty("environment");
+		if(environment == null || environment.isBlank()) {
+			environment = "QA";
+		}
+		String url = u.getProperty(environment.toLowerCase()+ ".url");
+		if(url==null || url.isBlank()) {
+			throw new IllegalArgumentException("Invalid environment: " + environment);
+		}
+		System.out.println("Selected environment:" + environment);
+		System.out.println("Selected URL:" + url);
 		driver.get(url);
+		
+		System.out.println("========== BASE SETUP COMPLETED ==========");
 	}
 
-	@AfterMethod
+	@AfterMethod(alwaysRun = true)
 	public void tearDown() {
 		if (driver != null) {
 	        driver.quit();
