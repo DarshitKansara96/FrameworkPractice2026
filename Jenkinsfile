@@ -3,9 +3,9 @@ pipeline {
    agent any
    
    stages {
-     stage('Checkout') {
+     stage('Build') {
        steps {
-         echo 'Checking out automation project...'
+         bat 'mvn clean compile'
          }
         }
        }
