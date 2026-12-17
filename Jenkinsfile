@@ -3,18 +3,12 @@ pipeline {
    agent any
    
    stages {
-     stage('Build') {
+     stage('Build and Test') {
        steps {
-         bat 'mvn clean compile'
-         echo 'Build completed'
+         bat 'mvn clean test'
+         echo 'Build and Test execution completed'
          }
         }
-      stage('Test') {
-        steps {
-          bat 'mvn test'
-          echo 'Execute the test script'
-        }
-       }
        }
       } 
          
