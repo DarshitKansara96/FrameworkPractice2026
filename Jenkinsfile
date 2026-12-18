@@ -35,6 +35,8 @@ pipeline {
        echo 'Pipeline execution completed'
        
        junit 'target/surefire-reports/*.xml'
+       
+       archiveArtifacts artifacts: "Reports/**,logs/**,results/screenshots/**" , allowEmptyArchive: true
        }
       }   
        }
