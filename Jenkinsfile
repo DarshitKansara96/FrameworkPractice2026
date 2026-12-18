@@ -29,7 +29,7 @@ pipeline {
          echo 'Build and Test execution completed'
          }
         }
-        
+       } 
      post {
      always {
        echo 'Pipeline execution completed'
