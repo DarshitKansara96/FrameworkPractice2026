@@ -31,10 +31,10 @@ pipeline {
         }
        } 
      post {
-     always {
+      always {
        echo 'Pipeline execution completed'
        }
       }   
        }
-      } 
+      
          
