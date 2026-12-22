@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Parallel Browser Execution') {
+            parallel {
+
+                stage('Chrome Tests') {
+                    steps {
+                        dir('chrome-workspace') {
+                            checkout scm
+                            bat 'mvn clean test -Dbrowser=chrome -Denvironment=QA -DtestSuite=Regression'
+                        }
+                    }
+                }
+
+                stage('Firefox Tests') {
+                    steps {
+                        dir('firefox-workspace') {
+                            checkout scm
+                            bat 'mvn clean test -Dbrowser=firefox -Denvironment=QA -DtestSuite=Regression'
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Parallel browser execution completed'
+            junit '**/target/surefire-reports/*.xml'
+        }
+    }
+}
